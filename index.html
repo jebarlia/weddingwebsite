@@ -12,18 +12,27 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Frank+Ruhl+Libre:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Frank+Ruhl+Libre:wght@400&family=Nanum+Pen+Script&display=swap">
 <style>
-  /* White the whole way down. It goes to black only for the thank-you and the last line. */
+  /* Old white typewriter paper the whole way down. It goes to black only for the thank-you and the last line. */
   :root{
-    --sky:#FFFFFF;
+    --sky:#FBF9F3;
     --ink:#2A2622;
-    --link:#2C5AA0;
+    --link:#C4452A;
+    --paint:#D9472B;
+    --pen:"Nanum Pen Script","Bradley Hand",cursive;
     --type:"Cutive Mono","Courier Prime","Courier New",Courier,monospace;
     color-scheme:light;
   }
   html{background:var(--sky)}
-  body{overflow-anchor:none;margin:0;background:var(--sky);color:var(--ink);font:400 16px/1.8 var(--type);-webkit-font-smoothing:antialiased;padding-inline:20px;transition:color 1.4s ease}
+  body{overflow-anchor:none;margin:0;background:transparent;color:var(--ink);font:400 16px/1.8 var(--type);-webkit-font-smoothing:antialiased;padding-inline:20px;transition:color 1.4s ease}
+  /* the paper: a little old, a little faded at the edges */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;
+    background:
+      radial-gradient(ellipse 120% 90% at 50% 45%,transparent 58%,rgba(186,160,112,.16) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .68 0 0 0 0 .48 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/900px 900px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .28 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px;
+    opacity:.45}
   h1,p{margin:0;font:inherit}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-skip-ink:auto}
   a:hover{text-decoration-thickness:2px}
@@ -48,13 +57,18 @@
   .intro{display:grid;margin-bottom:1.6rem}
   .js .reveal{opacity:0;transform:scale(.97);will-change:opacity,transform}
   .photo{margin:0 auto;width:fit-content;max-width:min(24rem,100%);background:#fff;padding:10px;box-shadow:0 1px 2px rgba(43,40,36,.10),0 6px 18px -10px rgba(43,40,36,.25)}
+  .photo{position:relative}
+  .stamp{position:absolute;right:-26px;bottom:-34px;width:78px;height:78px;transform:rotate(-12deg);opacity:.93;pointer-events:none}
+  .way{margin-top:3.2em;display:grid;justify-items:center;color:var(--paint);font:400 26px/1 var(--pen);transform:rotate(-3deg);opacity:0;transition:opacity 1.2s ease}
+  .way.on{opacity:1}
+  .way svg{width:34px;height:52px;margin-top:6px}
   .photo img{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;max-height:58svh}
 
   /* the questions */
   .index{margin-top:6vh;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
   .sec{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
   .row{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:24px;min-height:44px;padding:17px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .mark{flex:none;width:1ch;text-align:center;opacity:.6;transition:transform .5s ease}
+  .mark{flex:none;width:1ch;text-align:center;color:var(--paint);transition:transform .5s ease}
   .sec.open .mark{transform:rotate(45deg)}
   .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
   .sec.open .body{grid-template-rows:1fr}
@@ -93,6 +107,7 @@
   <header class="card" id="card">
         <h1 class="names"><span class="sr">James &amp; Eliza</span><span id="names" aria-hidden="true">James &amp; Eliza</span><span class="caret" id="caret" aria-hidden="true"></span></h1>
         <p class="date" id="date">March 2028</p>
+        <p class="way" id="way" aria-hidden="true"><span>the party's this way</span><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-5 14 6 26-1 47"/><path d="M9 40c4 4 7 8 10 11 3-5 7-9 12-13"/></svg></p>
       </header>
       <div class="reveal" id="reveal">
   <div class="intro typed">
@@ -100,7 +115,7 @@
         <p class="soft">La Casa Toscana, Alva, Florida</p>
       </div>
     
-      <figure class="photo"><img src="photo.webp" alt="James and Eliza hugging on a lawn in front of a stone house" width="900" height="1125"></figure>
+      <figure class="photo"><img src="photo.webp" alt="James and Eliza hugging on a lawn in front of a stone house" width="900" height="1125"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/><feComponentTransfer><feFuncA type="table" tableValues="0 .85 1"/></feComponentTransfer></filter></defs><g filter="url(#ink)" fill="#E2603F"><circle cx="50" cy="50" r="24"/><g stroke="#E2603F" stroke-width="5" stroke-linecap="round"><path d="M50 6v11M50 83v11M6 50h11M83 50h11M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8"/></g><text x="50" y="58" text-anchor="middle" font-family="Nanum Pen Script, cursive" font-size="26" fill="#FBF9F3">J+E</text></g></svg></figure>
       </div>
     </div>
   </section>
@@ -260,10 +275,10 @@
     setTimeout(next, delay);
   }
   var date = document.getElementById('date'), dateText = date.textContent; date.textContent = '';
-  type(document.getElementById('names'), 1100, function(){ date.textContent = dateText; type(date, 900); });
+  type(document.getElementById('names'), 1100, function(){ date.textContent = dateText; type(date, 900, function(){ document.getElementById('way').classList.add('on'); }); });
 
   /* ---- light to black, through the warm hours: one continuous curve in a perceptual color space ---- */
-  var hex = ['#FFFFFF','#0A0909'];
+  var hex = ['#FBF9F3','#0A0909'];
   function toLin(v){ v /= 255; return v <= .04045 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }
   function toSrgb(v){ v = v <= .0031308 ? 12.92*v : 1.055*Math.pow(v, 1/2.4) - .055; return Math.round(Math.min(1, Math.max(0, v))*255); }
   function oklab(h){
@@ -290,7 +305,7 @@
     var lab = spline(p), c = rgbOf(lab);
     root.style.setProperty('--sky', 'rgb(' + c.join(',') + ')');
     var d = lab[0] < .58;
-    if (d !== dark){ dark = d; document.body.style.color = d ? '#EFE8DD' : '#2A2622'; root.style.setProperty('--link', d ? '#9DBBEA' : '#2C5AA0'); }
+    if (d !== dark){ dark = d; document.body.style.color = d ? '#EFE8DD' : '#2A2622'; root.style.setProperty('--link', d ? '#F2967D' : '#C4452A'); }
   }
   function loop(now){
     var dt = last ? Math.min(64, now - last) : 16; last = now;
