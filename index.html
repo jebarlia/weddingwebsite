@@ -12,15 +12,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Frank+Ruhl+Libre:wght@400&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Frank+Ruhl+Libre:wght@400&family=Patrick+Hand&display=swap">
 <style>
   /* Old white typewriter paper the whole way down. It goes to black only for the thank-you and the last line. */
   :root{
     --sky:#FBF9F3;
     --ink:#2A2622;
-    --link:#C4452A;
-    --paint:#D9472B;
-    --pen:"Nanum Pen Script","Bradley Hand",cursive;
+    --link:#2B3A9A;
+    --paint:#2B3A9A;
+    --pen:"Patrick Hand","Bradley Hand",cursive;
     --type:"Cutive Mono","Courier Prime","Courier New",Courier,monospace;
     color-scheme:light;
   }
@@ -58,8 +58,8 @@
   .js .reveal{opacity:0;transform:scale(.97);will-change:opacity,transform}
   .photo{margin:0 auto;width:fit-content;max-width:min(24rem,100%);background:#fff;padding:10px;box-shadow:0 1px 2px rgba(43,40,36,.10),0 6px 18px -10px rgba(43,40,36,.25)}
   .photo{position:relative}
-  .stamp{position:absolute;right:-26px;bottom:-34px;width:78px;height:78px;transform:rotate(-12deg);opacity:.93;pointer-events:none}
-  .way{margin-top:3.2em;display:grid;justify-items:center;color:var(--paint);font:400 26px/1 var(--pen);transform:rotate(-3deg);opacity:0;transition:opacity 1.2s ease}
+  .stamp{position:absolute;right:-24px;bottom:-32px;width:76px;height:76px;transform:rotate(-10deg);opacity:.95;pointer-events:none}
+  .way{margin-top:3.2em;display:grid;justify-items:center;color:var(--paint);font:400 18px/1 var(--pen);text-transform:uppercase;letter-spacing:.2em;transform:rotate(-2deg);opacity:0;transition:opacity 1.2s ease}
   .way.on{opacity:1}
   .way svg{width:34px;height:52px;margin-top:6px}
   .photo img{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;max-height:58svh}
@@ -107,7 +107,7 @@
   <header class="card" id="card">
         <h1 class="names"><span class="sr">James &amp; Eliza</span><span id="names" aria-hidden="true">James &amp; Eliza</span><span class="caret" id="caret" aria-hidden="true"></span></h1>
         <p class="date" id="date">March 2028</p>
-        <p class="way" id="way" aria-hidden="true"><span>the party's this way</span><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-5 14 6 26-1 47"/><path d="M9 40c4 4 7 8 10 11 3-5 7-9 12-13"/></svg></p>
+        <p class="way" id="way" aria-hidden="true"><span>the party's this way</span><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c-5 14 6 26-1 47"/><path d="M9 40c4 4 7 8 10 11 3-5 7-9 12-13"/></svg></p>
       </header>
       <div class="reveal" id="reveal">
   <div class="intro typed">
@@ -115,7 +115,7 @@
         <p class="soft">La Casa Toscana, Alva, Florida</p>
       </div>
     
-      <figure class="photo"><img src="photo.webp" alt="James and Eliza hugging on a lawn in front of a stone house" width="900" height="1125"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/><feComponentTransfer><feFuncA type="table" tableValues="0 .85 1"/></feComponentTransfer></filter></defs><g filter="url(#ink)" fill="#E2603F"><circle cx="50" cy="50" r="24"/><g stroke="#E2603F" stroke-width="5" stroke-linecap="round"><path d="M50 6v11M50 83v11M6 50h11M83 50h11M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8"/></g><text x="50" y="58" text-anchor="middle" font-family="Nanum Pen Script, cursive" font-size="26" fill="#FBF9F3">J+E</text></g></svg></figure>
+      <figure class="photo"><img src="photo.webp" alt="James and Eliza hugging on a lawn in front of a stone house" width="900" height="1125"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.5"/></filter></defs><g filter="url(#ink)" fill="none" stroke="#2B3A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c13 0 24 10 24 23 0 14-10 25-24 25-13 0-25-11-24-24 1-14 11-24 25-24"/><path d="M50 6v12M50 82v12M7 50h12M81 50h12M20 20l8 8M72 72l8 8M80 20l-8 8M28 72l-8 8"/></g><text x="50" y="56" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="17" letter-spacing="1.5" fill="#2B3A9A">J+E</text></svg></figure>
       </div>
     </div>
   </section>
@@ -305,7 +305,7 @@
     var lab = spline(p), c = rgbOf(lab);
     root.style.setProperty('--sky', 'rgb(' + c.join(',') + ')');
     var d = lab[0] < .58;
-    if (d !== dark){ dark = d; document.body.style.color = d ? '#EFE8DD' : '#2A2622'; root.style.setProperty('--link', d ? '#F2967D' : '#C4452A'); }
+    if (d !== dark){ dark = d; document.body.style.color = d ? '#EFE8DD' : '#2A2622'; root.style.setProperty('--link', d ? '#AEBBF2' : '#2B3A9A'); }
   }
   function loop(now){
     var dt = last ? Math.min(64, now - last) : 16; last = now;
