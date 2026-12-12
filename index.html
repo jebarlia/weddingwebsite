@@ -18,8 +18,8 @@
   :root{
     --sky:#FBF9F3;
     --ink:#2A2622;
-    --link:#2B3A9A;
-    --paint:#2B3A9A;
+    --link:#5E7A5A;
+    --paint:#5E7A5A;
     --pen:"Patrick Hand","Bradley Hand",cursive;
     --type:"Cutive Mono","Courier Prime","Courier New",Courier,monospace;
     color-scheme:light;
@@ -115,7 +115,7 @@
         <p class="soft">La Casa Toscana, Alva, Florida</p>
       </div>
     
-      <figure class="photo"><img src="photo.webp" alt="James and Eliza hugging on a lawn in front of a stone house" width="900" height="1125"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.5"/></filter></defs><g filter="url(#ink)" fill="none" stroke="#2B3A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c13 0 24 10 24 23 0 14-10 25-24 25-13 0-25-11-24-24 1-14 11-24 25-24"/><path d="M50 6v12M50 82v12M7 50h12M81 50h12M20 20l8 8M72 72l8 8M80 20l-8 8M28 72l-8 8"/></g><text x="50" y="56" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="17" letter-spacing="1.5" fill="#2B3A9A">J+E</text></svg></figure>
+      <figure class="photo"><img src="photo.webp" alt="James and Eliza hugging on a lawn in front of a stone house" width="900" height="1125"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.5"/></filter></defs><g filter="url(#ink)" fill="none" stroke="#5E7A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c13 0 24 10 24 23 0 14-10 25-24 25-13 0-25-11-24-24 1-14 11-24 25-24"/><path d="M50 6v12M50 82v12M7 50h12M81 50h12M20 20l8 8M72 72l8 8M80 20l-8 8M28 72l-8 8"/></g><text x="50" y="56" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="17" letter-spacing="1.5" fill="#5E7A5A">J+E</text></svg></figure>
       </div>
     </div>
   </section>
@@ -305,7 +305,7 @@
     var lab = spline(p), c = rgbOf(lab);
     root.style.setProperty('--sky', 'rgb(' + c.join(',') + ')');
     var d = lab[0] < .58;
-    if (d !== dark){ dark = d; document.body.style.color = d ? '#EFE8DD' : '#2A2622'; root.style.setProperty('--link', d ? '#AEBBF2' : '#2B3A9A'); }
+    if (d !== dark){ dark = d; document.body.style.color = d ? '#EFE8DD' : '#2A2622'; root.style.setProperty('--link', d ? '#A9C2A3' : '#5E7A5A'); }
   }
   function loop(now){
     var dt = last ? Math.min(64, now - last) : 16; last = now;
